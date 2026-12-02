@@ -2,14 +2,19 @@ pipeline {
     agent any
 
     stages {
-        stage('Gracze online') {
-            steps {
-                powershell './steam/gracze.ps1'
-            }
-        }
-        stage('Nowosci od tworcow') {
-            steps {
-                powershell './steam/nowosci.ps1'
+        stage('Porownanie gier') {
+            parallel {
+                stage('Counter-Strike 2') {
+                    steps {
+                        powershell './porownanie/gracze.ps1 -AppId 730'
+                    }
+                }
+
+                stage('Dota 2') {
+                    steps {
+                        powershell './porownanie/gracze.ps1 -AppId 570'
+                    }
+                }
             }
         }
     }
